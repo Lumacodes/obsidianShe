@@ -1,0 +1,44 @@
+/* ==========================================================================
+   01 — Neovim Cursorline, LineNr Gutter & Indent Guides
+   Matches solarized-osaka/groups/editor.lua & snacks.indent
+   ========================================================================== */
+
+.theme-dark .cm-gutters {
+  background-color: var(--so-base04);
+  border-right: 1px solid var(--so-base02);
+}
+
+.theme-dark .cm-lineNumbers .cm-gutterElement {
+  color: var(--so-yellow-700);
+  font-family: var(--font-monospace-theme);
+  font-size: 12px;
+  padding: 0 8px 0 4px;
+}
+
+.theme-dark .cm-activeLineGutter {
+  background-color: var(--so-base03);
+  color: var(--so-orange);
+  font-weight: 700;
+}
+
+.theme-dark .cm-activeLine {
+  background-color: rgba(0, 44, 56, 0.42);
+}
+
+/* MatchParen equivalent */
+.theme-dark .cm-matchingBracket {
+  background-color: var(--so-red);
+  color: var(--so-red-100);
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.theme-dark .cm-nonmatchingBracket {
+  background-color: var(--so-red-950);
+  color: var(--so-red);
+}
+
+/* Active indent scope */
+.theme-dark .cm-indent::before {
+  border-inline-end-color: var(--so-base03);
+}

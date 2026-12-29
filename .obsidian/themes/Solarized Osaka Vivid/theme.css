@@ -1,0 +1,684 @@
+/* ==========================================================================
+   Solarized Osaka Vivid — Obsidian Theme
+   Reverse-engineered from craftzdog/solarized-osaka.nvim (style = "vivid"),
+   Ghostty ("Solarized Dark - Vivid"), tmux statusline, lualine & snacks.nvim.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Design Tokens — Exact runtime hexes from solarized-osaka.nvim (vivid)
+     ------------------------------------------------------------------------ */
+  --so-base04: #001419;          /* Primary canvas / bg_sidebar / bg_float */
+  --so-base03: #002c38;          /* CursorLine / bg_highlight / bg_statusline */
+  --so-base02: #063540;          /* WinSeparator / borders / inactive tabs */
+  --so-base01: #7b99a2;          /* Muted / comments */
+  --so-base00: #85a1ac;          /* Subtle / non-current text */
+  --so-base0:  #b6c5c6;          /* Bright body text */
+  --so-base1:  #c2cdcd;          /* Emphasized text */
+  --so-base2:  #f4eeda;          /* Warm cream headings / file titles */
+  --so-base3:  #fff8e7;          /* Hero title (#fdf6e3 classic) */
+  --so-base4:  #ffffff;          /* Pure white */
+  --so-fg:     #a0b4b6;          /* Primary fg */
+
+  /* Surface extensions from Ghostty, tmux, and Agy sidebar */
+  --so-surface-ghostty: #031219; /* Ghostty deep backdrop */
+  --so-surface-panel:   #001a21; /* AgyInputNormal / recessed cards */
+  --so-surface-header:  #061d26; /* tmux top titlebar */
+  --so-surface-keycap:  #073642; /* SnacksDashboardKey cap */
+  --so-muted-classic:   #586e75; /* Quiet tmux / dashboard meta */
+
+  /* Accents (Vivid HSLuv +0.3 lightness transform) */
+  --so-cyan:        #34c5b9;     /* cyan500 — primary accent / active dot */
+  --so-cyan-300:    #2dfbea;     /* cyan300 — hover */
+  --so-cyan-700:    #1a6265;     /* cyan700 — subtle tint */
+  --so-cyan-900:    #103a3c;     /* cyan900 — diff add */
+
+  --so-yellow:      #dba500;     /* yellow500 — active tab / warning / inline code */
+  --so-yellow-300:  #ffd28c;     /* yellow300 */
+  --so-yellow-700:  #664c00;     /* yellow700 — LineNr / FloatBorder */
+  --so-yellow-900:  #332700;     /* yellow900 */
+
+  --so-orange:      #fb724a;     /* orange500 — CursorLineNr / list bullets / brackets */
+  --so-orange-300:  #ff8b79;     /* orange300 */
+  --so-orange-700:  #a13c10;     /* orange700 */
+  --so-orange-950:  #3c1403;     /* orange950 — diff change */
+
+  --so-blue:        #5aaefa;     /* blue500 — directories / links / normal mode */
+  --so-blue-300:    #87c4ff;     /* blue300 */
+  --so-blue-700:    #1a6397;     /* blue700 */
+  --so-blue-900:    #0f3856;     /* blue900 */
+
+  --so-green:       #a2bb00;     /* green500 — keywords / clean / checked */
+  --so-green-300:   #c4ff5d;     /* green300 */
+  --so-green-900:   #2c3300;     /* green900 — @markup.raw.markdown_inline bg */
+
+  --so-magenta:     #fe67a8;     /* magenta500 — visual mode / tags */
+  --so-magenta-700: #af2668;     /* magenta700 */
+  --so-magenta-900: #541131;     /* magenta900 */
+
+  --so-violet:      #9498ea;     /* violet500 — math / todo */
+  --so-violet-700:  #484eb6;     /* violet700 — SnacksIndentScope */
+  --so-violet-900:  #24275a;     /* violet900 */
+
+  --so-red:         #ff6c6a;     /* red500 — error / MatchParen */
+  --so-red-100:     #ffbab9;     /* red100 — MatchParen fg */
+  --so-red-950:     #380605;     /* red950 — diff delete */
+}
+
+/* --------------------------------------------------------------------------
+   2. Obsidian Semantic Variable Mapping (.theme-dark)
+   -------------------------------------------------------------------------- */
+.theme-dark {
+  color-scheme: dark;
+
+  /* Fonts — PlemolJP Console NF -> SF Mono -> Menlo */
+  --font-monospace-theme: "PlemolJP Console NF", "JetBrainsMono Nerd Font", "SF Mono", Menlo, monospace;
+  --font-interface-theme: "PlemolJP Console NF", "JetBrainsMono Nerd Font", "SF Mono", Menlo, monospace;
+  --font-text-theme: "PlemolJP Console NF", "JetBrainsMono Nerd Font", "SF Mono", Menlo, monospace;
+
+  /* Surfaces */
+  --background-primary: var(--so-base04);
+  --background-primary-alt: var(--so-base03);
+  --background-secondary: var(--so-base04);
+  --background-secondary-alt: var(--so-surface-header);
+  --background-modifier-hover: rgba(0, 44, 56, 0.72);
+  --background-modifier-active-hover: var(--so-base03);
+  --background-modifier-border: var(--so-base02);
+  --background-modifier-border-hover: var(--so-base01);
+  --background-modifier-border-focus: var(--so-cyan);
+  --background-modifier-form-field: var(--so-surface-panel);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.45);
+  --background-modifier-cover: rgba(0, 20, 25, 0.78);
+  --background-modifier-error: var(--so-red);
+  --background-modifier-error-hover: #ff5b5a;
+  --background-modifier-success: var(--so-green);
+  --background-modifier-message: var(--so-base03);
+
+  /* Titlebar, Tabs, Statusbar */
+  --titlebar-background: var(--so-surface-header);
+  --titlebar-background-focused: var(--so-surface-header);
+  --titlebar-text-color: var(--so-base01);
+  --titlebar-text-color-focused: var(--so-base2);
+  --titlebar-border-color: var(--so-base02);
+
+  --tab-container-background: var(--so-surface-header);
+  --tab-background-active: var(--so-base03);
+  --tab-text-color: var(--so-base01);
+  --tab-text-color-active: var(--so-base0);
+  --tab-text-color-focused: var(--so-base01);
+  --tab-text-color-focused-active: var(--so-base3);
+  --tab-text-color-focused-active-current: var(--so-base3);
+  --tab-divider-color: var(--so-base02);
+  --tab-outline-color: var(--so-base02);
+  --tab-outline-width: 0px;
+  --tab-curve: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+  --tab-font-size: 12.5px;
+  --header-height: 36px;
+
+  --icon-color: var(--so-base01);
+  --icon-color-hover: var(--so-base2);
+  --icon-color-active: var(--so-cyan);
+  --icon-color-focused: var(--so-cyan);
+  --ribbon-background: var(--so-base04);
+  --ribbon-background-collapsed: var(--so-base04);
+
+  --status-bar-background: var(--so-base03);
+  --status-bar-text-color: var(--so-fg);
+  --status-bar-border-color: var(--so-base02);
+  --status-bar-border-width: 1px 0 0 1px;
+  --status-bar-radius: 6px 0 0 0;
+
+  --prompt-background: var(--so-base04);
+  --notice-background: var(--so-base03);
+  --notice-color: var(--so-base3);
+
+  /* Text & Accents */
+  --text-normal: var(--so-fg);
+  --text-muted: var(--so-base01);
+  --text-faint: var(--so-muted-classic);
+  --text-accent: var(--so-cyan);
+  --text-accent-hover: var(--so-cyan-300);
+  --text-on-accent: var(--so-base04);
+  --text-on-accent-inverted: var(--so-base3);
+  --text-error: var(--so-red);
+  --text-warning: var(--so-yellow);
+  --text-success: var(--so-green);
+  --text-selection: rgba(26, 98, 101, 0.52);
+  --text-highlight-bg: rgba(219, 165, 0, 0.24);
+  --text-highlight-bg-active: rgba(219, 165, 0, 0.42);
+  --caret-color: var(--so-cyan);
+
+  --interactive-normal: var(--so-base03);
+  --interactive-hover: var(--so-base02);
+  --interactive-accent: var(--so-cyan);
+  --interactive-accent-hsl: 175, 59%, 49%;
+  --interactive-accent-hover: var(--so-cyan-300);
+
+  /* Named Semantic Colors */
+  --color-red: var(--so-red);
+  --color-orange: var(--so-orange);
+  --color-yellow: var(--so-yellow);
+  --color-green: var(--so-green);
+  --color-cyan: var(--so-cyan);
+  --color-blue: var(--so-blue);
+  --color-purple: var(--so-violet);
+  --color-pink: var(--so-magenta);
+
+  /* Links & Tags */
+  --link-color: var(--so-blue);
+  --link-color-hover: var(--so-cyan);
+  --link-unresolved-color: var(--so-base01);
+  --link-unresolved-opacity: 0.78;
+  --link-external-color: var(--so-cyan);
+  --link-external-color-hover: var(--so-cyan-300);
+  --tag-color: var(--so-cyan);
+  --tag-background: var(--so-base03);
+  --tag-background-hover: var(--so-base02);
+  --tag-border-color: var(--so-base02);
+  --tag-border-width: 1px;
+  --tag-radius: 4px;
+  --tag-padding-x: 6px;
+  --tag-padding-y: 1px;
+
+  /* Headings — calm warm hero H1 + Solarized accents */
+  --h1-color: var(--so-base3);
+  --h2-color: var(--so-cyan);
+  --h3-color: var(--so-blue);
+  --h4-color: var(--so-green);
+  --h5-color: var(--so-yellow);
+  --h6-color: var(--so-violet);
+  --h1-size: 1.55em;
+  --h2-size: 1.32em;
+  --h3-size: 1.16em;
+  --h4-size: 1.05em;
+  --h5-size: 1em;
+  --h6-size: 0.95em;
+  --h1-weight: 700;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --inline-title-color: var(--so-base3);
+  --inline-title-size: 1.7em;
+  --inline-title-weight: 700;
+
+  /* Bold / Italic / Code */
+  --bold-color: var(--so-base2);
+  --italic-color: var(--so-base1);
+  --code-background: var(--so-surface-panel);
+  --code-normal: var(--so-base0);
+  --code-comment: var(--so-base01);
+  --code-function: var(--so-blue);
+  --code-important: var(--so-magenta);
+  --code-keyword: var(--so-green);
+  --code-operator: var(--so-green);
+  --code-property: var(--so-cyan);
+  --code-punctuation: var(--so-orange);
+  --code-string: var(--so-cyan);
+  --code-tag: var(--so-yellow);
+  --code-value: var(--so-violet);
+
+  /* Lists, Checkboxes, Blockquotes, Tables, Rules */
+  --list-marker-color: var(--so-orange);
+  --list-marker-color-hover: var(--so-yellow);
+  --list-marker-color-collapsed: var(--so-cyan);
+  --checkbox-color: var(--so-green);
+  --checkbox-color-hover: var(--so-green-300);
+  --checkbox-border-color: var(--so-yellow);
+  --checkbox-border-color-hover: var(--so-cyan);
+  --checkbox-marker-color: var(--so-base04);
+  --checkbox-radius: 3px;
+  --blockquote-border-color: var(--so-cyan);
+  --blockquote-border-thickness: 2px;
+  --blockquote-background-color: var(--so-surface-panel);
+  --hr-color: var(--so-base02);
+  --hr-thickness: 1px;
+  --table-border-color: var(--so-base02);
+  --table-header-background: var(--so-base03);
+  --table-header-color: var(--so-base2);
+  --table-row-alt-background: rgba(0, 44, 56, 0.3);
+  --table-row-background-hover: rgba(0, 44, 56, 0.55);
+
+  /* Navigation & Explorer */
+  --nav-item-color: var(--so-fg);
+  --nav-item-color-hover: var(--so-base2);
+  --nav-item-color-active: var(--so-base3);
+  --nav-item-background-hover: rgba(0, 44, 56, 0.55);
+  --nav-item-background-active: var(--so-base03);
+  --nav-indentation-guide-color: var(--so-base02);
+  --nav-indentation-guide-width: 1px;
+  --indentation-guide-color: var(--so-base03);
+  --indentation-guide-color-active: var(--so-violet-700);
+
+  /* Dividers, Scrollbars, Modals */
+  --divider-color: var(--so-base02);
+  --divider-color-hover: var(--so-cyan);
+  --divider-width: 1px;
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--so-base02);
+  --scrollbar-active-thumb-bg: var(--so-base01);
+
+  --prompt-border-color: var(--so-yellow-700);
+  --prompt-border-width: 1px;
+  --modal-background: var(--so-base04);
+  --modal-border-color: var(--so-yellow-700);
+  --modal-border-width: 1px;
+  --modal-radius: 8px;
+  --shadow-s: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --shadow-l: 0 12px 32px rgba(0, 0, 0, 0.65);
+
+  /* Graph View */
+  --graph-line: var(--so-base02);
+  --graph-node: var(--so-base01);
+  --graph-node-unresolved: var(--so-muted-classic);
+  --graph-node-focused: var(--so-cyan);
+  --graph-node-tag: var(--so-magenta);
+  --graph-node-attachment: var(--so-yellow);
+
+  /* Reading rhythm */
+  --file-line-width: 820px;
+  --line-height-normal: 1.58;
+  --line-height-tight: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   3. Window Frame, Titlebar & Tabline (inspired by tabline.lua & tmux)
+   -------------------------------------------------------------------------- */
+.workspace-split.mod-root,
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--so-base04);
+}
+
+.workspace-tab-header-container {
+  background-color: var(--so-surface-header);
+  border-bottom: 1px solid var(--so-base02);
+}
+
+.workspace-tab-header {
+  border-radius: 0 !important;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+  display: none !important;
+}
+
+.workspace-tab-header-inner {
+  border-radius: 0 !important;
+}
+
+.mod-root .workspace-tab-header.is-active {
+  background-color: var(--so-base03);
+  color: var(--so-base3);
+  box-shadow: inset 0 2px 0 var(--so-yellow);
+}
+
+.mod-left-split .workspace-tab-header.is-active,
+.mod-right-split .workspace-tab-header.is-active {
+  background-color: transparent;
+  color: var(--so-cyan);
+  box-shadow: none;
+}
+
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--so-base3);
+  font-weight: 600;
+}
+
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--so-yellow);
+}
+
+.workspace-tab-header:not(.is-active):hover {
+  background-color: rgba(0, 44, 56, 0.55);
+}
+
+.workspace-tab-header-spacer,
+.workspace-tab-header-new-tab,
+.workspace-tab-header-tab-list {
+  color: var(--so-base01);
+}
+
+/* View Header (incline.nvim-inspired quiet breadcrumb bar) */
+.view-header {
+  background-color: var(--so-base04);
+  border-bottom: 1px solid var(--so-base02);
+}
+
+.view-header-title-parent,
+.view-header-breadcrumb-separator {
+  color: var(--so-base01);
+}
+
+.view-header-title {
+  color: var(--so-base2);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Sidebars & File Explorer (Snacks.explorer / NormalSB)
+   -------------------------------------------------------------------------- */
+.workspace-split.mod-left-split .workspace-leaf-content,
+.workspace-split.mod-right-split .workspace-leaf-content,
+.nav-files-container {
+  background-color: var(--so-base04);
+}
+
+.nav-folder-title {
+  color: var(--so-blue);
+  font-weight: 600;
+}
+
+.nav-folder-title:hover {
+  color: var(--so-blue-300);
+}
+
+.nav-folder-collapse-indicator {
+  color: var(--so-base01);
+}
+
+.tree-item-self {
+  border-radius: 3px;
+  font-size: 12.5px;
+}
+
+.tree-item-self.is-active,
+.nav-file-title.is-active {
+  background-color: var(--so-base03);
+  color: var(--so-base3);
+  box-shadow: inset 2px 0 0 var(--so-cyan);
+}
+
+.nav-header {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--so-base02);
+}
+
+.nav-action-button.is-active {
+  color: var(--so-cyan);
+  background-color: var(--so-base03);
+}
+
+/* --------------------------------------------------------------------------
+   5. Editor, Vim Mode, Gutters & Markdown Syntax (solarized-osaka)
+   -------------------------------------------------------------------------- */
+/* Suppress Obsidian's default neon #14ff14 Vim block cursor */
+.cm-fat-cursor,
+.cm-fat-cursor-mark,
+.cm-animate-fat-cursor {
+  background-color: rgba(52, 197, 185, 0.72) !important;
+  color: var(--so-base04) !important;
+}
+
+.cm-s-obsidian .cm-vimCursorLayer .cm-cursor {
+  border-left: none;
+  background-color: rgba(145, 168, 170, 0.78);
+}
+
+/* Vim ex-command / search panel (tiny-cmdline aesthetic) */
+.cm-panels-bottom {
+  border-top: 1px solid var(--so-yellow-700) !important;
+  background-color: var(--so-surface-panel) !important;
+}
+
+.cm-vim-panel {
+  background-color: var(--so-surface-panel);
+  color: var(--so-base3);
+  font-family: var(--font-monospace-theme);
+  font-size: 13px;
+  padding: 4px 12px !important;
+}
+
+.cm-vim-panel input {
+  color: var(--so-base3);
+  caret-color: var(--so-cyan);
+}
+
+/* Inline code (@markup.raw.markdown_inline: fg yellow500, bg green900) */
+.markdown-rendered code:not(pre code) {
+  color: var(--so-yellow);
+  background-color: var(--so-green-900);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 0.92em;
+}
+
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  color: var(--so-yellow);
+  background-color: var(--so-green-900);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+/* Code blocks & wide table overflow guard */
+.markdown-rendered pre,
+.cm-s-obsidian .HyperMD-codeblock-bg {
+  background-color: var(--so-surface-panel);
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--so-base02);
+  border-radius: 6px;
+  padding: 12px 14px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-rendered .table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cm-s-obsidian .cm-keyword {
+  color: var(--so-green);
+  font-style: italic;
+}
+
+.cm-s-obsidian .cm-comment {
+  color: var(--so-base01);
+  font-style: italic;
+}
+
+.cm-s-obsidian .cm-bracket,
+.cm-s-obsidian .cm-formatting-list {
+  color: var(--so-orange);
+  font-weight: 700;
+}
+
+/* Headings subtle structural rule */
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  border-bottom: 1px solid var(--so-base02);
+  padding-bottom: 4px;
+}
+
+/* Inline title */
+.inline-title {
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--so-base02);
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+
+/* Properties (YAML metadata) */
+.metadata-container {
+  background-color: var(--so-surface-panel);
+  border: 1px solid var(--so-base02);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.metadata-property-key {
+  color: var(--so-base01);
+}
+
+/* Callouts — flat Solarized Osaka surfaces, Obsidian 1.16 CSS color tokens */
+.theme-dark {
+  --callout-default: var(--so-blue);
+  --callout-info: var(--so-blue);
+  --callout-tip: var(--so-cyan);
+  --callout-important: var(--so-cyan);
+  --callout-summary: var(--so-cyan);
+  --callout-warning: var(--so-yellow);
+  --callout-question: var(--so-orange);
+  --callout-error: var(--so-red);
+  --callout-bug: var(--so-red);
+  --callout-fail: var(--so-red);
+  --callout-success: var(--so-green);
+  --callout-example: var(--so-violet);
+}
+
+.callout {
+  background-color: var(--so-surface-panel);
+  border: 1px solid var(--so-base02);
+  border-left: 3px solid var(--callout-color, var(--so-cyan));
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+
+/* Checkboxes */
+.task-list-item-checkbox:checked {
+  background-color: var(--so-green);
+  border-color: var(--so-green);
+}
+
+/* --------------------------------------------------------------------------
+   6. Status Bar (lualine.lua + tmux/statusline.conf)
+   -------------------------------------------------------------------------- */
+.status-bar {
+  background-color: var(--so-base03);
+  border-color: var(--so-base02);
+  color: var(--so-fg);
+  font-family: var(--font-monospace-theme);
+  font-size: 11.5px;
+  align-items: center;
+  z-index: 25;
+}
+
+.status-bar::before {
+  content: "● shewiser";
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding: 3px 8px;
+  color: var(--so-cyan);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.status-bar-item.plugin-editor-status {
+  color: var(--so-blue);
+  background-color: var(--so-base02);
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 1px 7px;
+  margin-right: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Modals, Command Palette & Quick Switcher (Snacks.picker + winborder)
+   -------------------------------------------------------------------------- */
+.prompt,
+.modal {
+  background-color: var(--so-base04);
+  border: 1px solid var(--so-yellow-700);
+  border-radius: 8px;
+  box-shadow: var(--shadow-l);
+}
+
+.prompt-input-container {
+  border-bottom: 1px solid var(--so-base02);
+}
+
+.prompt-input {
+  color: var(--so-base3);
+  font-family: var(--font-monospace-theme);
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--so-base03);
+  color: var(--so-base3);
+}
+
+.suggestion-highlight {
+  color: var(--so-cyan);
+  font-weight: 700;
+}
+
+.suggestion-hotkey,
+kbd {
+  background-color: var(--so-surface-keycap);
+  color: var(--so-base2);
+  border: 1px solid var(--so-base02);
+  border-radius: 3px;
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 5px;
+}
+
+.menu {
+  background-color: var(--so-base04);
+  border: 1px solid var(--so-base02);
+  border-radius: 6px;
+}
+
+.menu-item.selected:not(.is-disabled) {
+  background-color: var(--so-base03);
+  color: var(--so-base3);
+}
+
+.popover.hover-popover {
+  background-color: var(--so-base04);
+  border: 1px solid var(--so-base02);
+  border-radius: 6px;
+  box-shadow: var(--shadow-l);
+}
+
+.tooltip {
+  background-color: var(--so-base03);
+  color: var(--so-base3);
+  border: 1px solid var(--so-base02);
+}
+
+.workspace-leaf-content[data-type="brocode-arena-view"] {
+  background-color: var(--so-base04);
+}
+
+/* --------------------------------------------------------------------------
+   8. Scrollbars & Reduced Motion
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--so-base02);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--so-base01);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

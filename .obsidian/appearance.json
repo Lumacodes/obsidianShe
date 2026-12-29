@@ -1,0 +1,16 @@
+{
+  "theme": "obsidian",
+  "cssTheme": "Solarized Osaka Vivid",
+  "showRibbon": false,
+  "translucency": false,
+  "nativeMenus": false,
+  "interfaceFontFamily": "",
+  "textFontFamily": "",
+  "monospaceFontFamily": "",
+  "baseFontSize": 15,
+  "enabledCssSnippets": [
+    "01-nvim-cursorline-gutter",
+    "02-minimal-chrome",
+    "03-dashboard"
+  ]
+}

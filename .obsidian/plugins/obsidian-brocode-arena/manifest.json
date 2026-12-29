@@ -1,0 +1,9 @@
+{
+  "id": "brocode-arena",
+  "name": "BroCode Python Arena",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Practice Python with a HackerRank-style timer, live test runner, and Python Bucket score inside Obsidian.",
+  "author": "Lumacodes",
+  "isDesktopOnly": true
+}

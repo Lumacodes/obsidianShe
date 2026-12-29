@@ -1,0 +1,9 @@
+{
+  "id": "shewiser-nexus",
+  "name": "Shewiser Nexus",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Local-first Ollama AI workspace, vault retrieval, and enhanced CM6 text drag-and-drop for Shewiser.",
+  "author": "Lumacodes",
+  "isDesktopOnly": true
+}

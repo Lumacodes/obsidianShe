@@ -1,0 +1,24 @@
+/* ==========================================================================
+   02 — Minimal Chrome & Split Panes
+   Matches workspace.png: zero clutter, quiet WinSeparator
+   ========================================================================== */
+
+/* Hide close buttons on inactive tabs until hovered */
+.workspace-tab-header:not(.is-active):not(:hover) .workspace-tab-header-inner-close-button {
+  opacity: 0;
+}
+
+.workspace-tab-header-inner-close-button {
+  transition: opacity 120ms ease;
+}
+
+/* Crisp 1px WinSeparator */
+.workspace-leaf-resize-handle {
+  background-color: var(--so-base02);
+  transition: background-color 120ms ease;
+}
+
+.workspace-leaf-resize-handle:hover,
+.workspace-leaf-resize-handle:active {
+  background-color: var(--so-cyan);
+}

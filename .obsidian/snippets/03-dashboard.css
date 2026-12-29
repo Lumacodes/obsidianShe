@@ -1,0 +1,178 @@
+/* ==========================================================================
+   03 — Spatial Dashboard (Home.md)
+   Pure-Markdown implementation via `cssclasses: [shewiser-dashboard]`
+   + `> [!shewiser]` and `> [!workspace]` callouts.
+   Replicates ~/.config/nvim/assets/dashboard.png without raw HTML.
+   ========================================================================== */
+
+.markdown-preview-view.shewiser-dashboard {
+  overflow-x: hidden;
+}
+
+.markdown-preview-view.shewiser-dashboard .markdown-preview-sizer {
+  max-width: 1020px !important;
+  padding-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3.5rem;
+  row-gap: 1.5rem;
+  align-items: start;
+}
+
+.markdown-preview-view.shewiser-dashboard .markdown-preview-sizer > div:has(> .callout) {
+  min-width: 0;
+  margin: 0;
+}
+
+.markdown-preview-view.shewiser-dashboard .mod-footer {
+  grid-column: 1 / -1;
+}
+
+.markdown-preview-view.shewiser-dashboard .mod-header,
+.markdown-preview-view.shewiser-dashboard .inline-title,
+.markdown-preview-view.shewiser-dashboard .mod-frontmatter,
+.markdown-preview-view.shewiser-dashboard .markdown-preview-pusher {
+  display: none !important;
+}
+
+/* Any non-callout block (e.g. footer note) spans full width */
+.markdown-preview-view.shewiser-dashboard .markdown-preview-sizer > :not(:has(> .callout)) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 800px) {
+  .markdown-preview-view.shewiser-dashboard .markdown-preview-sizer {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+}
+
+/* Strip default callout box chrome for the two dashboard panes */
+.shewiser-dashboard .callout[data-callout="shewiser"],
+.shewiser-dashboard .callout[data-callout="workspace"] {
+  background: transparent;
+  border: none;
+  border-left: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+.shewiser-dashboard .callout[data-callout="shewiser"] .callout-icon,
+.shewiser-dashboard .callout[data-callout="workspace"] .callout-icon {
+  display: none;
+}
+
+.shewiser-dashboard .callout[data-callout="shewiser"] .callout-title,
+.shewiser-dashboard .callout[data-callout="workspace"] .callout-title {
+  background: transparent;
+  padding: 0;
+  margin-bottom: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.shewiser-dashboard .callout[data-callout="shewiser"] .callout-title-inner,
+.shewiser-dashboard .callout[data-callout="workspace"] .callout-title-inner {
+  color: var(--so-base3);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+/* Status tag via inline code inside callout title */
+.shewiser-dashboard .callout-title-inner code {
+  background: transparent !important;
+  color: var(--so-muted-classic) !important;
+  font-weight: 400;
+  font-size: 12.5px;
+  letter-spacing: 0;
+  padding: 0 !important;
+}
+
+.shewiser-dashboard .callout[data-callout="shewiser"] .callout-title-inner code::before {
+  content: "● ";
+  color: var(--so-cyan);
+}
+
+.shewiser-dashboard .callout[data-callout="shewiser"] .callout-content,
+.shewiser-dashboard .callout[data-callout="workspace"] .callout-content {
+  padding: 0;
+}
+
+/* Subtitle paragraph right under title */
+.shewiser-dashboard .callout-content > p:first-child {
+  color: var(--so-muted-classic);
+  font-size: 13px;
+  margin-top: 0;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--so-base02);
+}
+
+/* Horizontal rules inside dashboard panes */
+.shewiser-dashboard .callout-content hr {
+  border: none;
+  border-top: 1px solid var(--so-base02);
+  margin: 14px 0;
+}
+
+/* Dashboard item lists: left link/label, right keycap */
+.shewiser-dashboard .callout-content ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 10px 0;
+}
+
+.shewiser-dashboard .callout-content li {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 13.5px;
+  color: var(--so-fg);
+}
+
+.shewiser-dashboard .callout-content li::before {
+  display: none;
+}
+
+.shewiser-dashboard .callout-content li a.internal-link {
+  color: var(--so-base2);
+  text-decoration: none;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shewiser-dashboard .callout-content li a.internal-link:hover {
+  color: var(--so-cyan);
+  text-decoration: underline;
+}
+
+/* Keycap badges on the right */
+.shewiser-dashboard .callout-content li > code:last-child {
+  background-color: var(--so-surface-keycap) !important;
+  color: var(--so-base2) !important;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 1px 7px !important;
+  border-radius: 2px;
+  margin-left: auto;
+}
+
+/* Muted footer paragraph at bottom of pane */
+.shewiser-dashboard .callout-content > p:last-child {
+  color: var(--so-muted-classic);
+  font-size: 12.5px;
+  margin-top: 10px;
+  margin-bottom: 0;
+}

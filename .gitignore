@@ -1,0 +1,46 @@
+# Private encrypted folder (never push to GitHub)
+Vault/
+
+# Sensitive personal context & generated profile (never push to GitHub)
+Personality.md
+personality.md
+Nexus Evolving Profile.md
+
+# Personal notes & daily logs (keep hub templates tracked, ignore user notes)
+00 - Inbox/*.md
+!00 - Inbox/Inbox Hub.md
+01 - College/**/*.md
+!01 - College/College Hub.md
+02 - Coding/**/*.md
+!02 - Coding/Coding Hub.md
+03 - Knowledge/**/*.md
+!03 - Knowledge/Knowledge Hub.md
+04 - Daily/*.md
+99 - Assets/*
+!99 - Assets/.gitkeep
+
+# Obsidian plugin data (chat logs, passcode hash, cached index, and any secrets)
+.obsidian/plugins/*/data.json
+.obsidian/plugins/*/data.json.bak
+
+# Common secret / credential files
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+
+# Encryption atomic temp files
+**/.nexus-tmp-*
+
+# Noisy local Obsidian state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+.obsidian/graph.json
+
+# macOS metadata
+.DS_Store
+._*

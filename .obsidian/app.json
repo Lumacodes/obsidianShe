@@ -1,0 +1,20 @@
+{
+  "vimMode": true,
+  "showLineNumber": true,
+  "showIndentGuide": true,
+  "tabSize": 2,
+  "useTab": false,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "foldHeading": true,
+  "foldIndent": true,
+  "showUnsupportedFiles": false,
+  "promptDelete": true,
+  "alwaysUpdateLinks": true,
+  "useMarkdownLinks": false,
+  "livePreview": true,
+  "defaultViewMode": "source",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00 - Inbox",
+  "attachmentFolderPath": "99 - Assets"
+}
